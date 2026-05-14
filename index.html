@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Sweet 16 Lishu 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#ff9ecf,#ffcce6,#ffe6f2);
+    overflow-x:hidden;
+    color:white;
+}
+
+.container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    font-size:3rem;
+    text-shadow:0 0 15px rgba(255,255,255,0.7);
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #fff;
+    }
+    to{
+        text-shadow:0 0 25px #ff4da6;
+    }
+}
+
+.start-btn, .next-btn{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4da6;
+    font-size:1.1rem;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.start-btn:hover,
+.next-btn:hover{
+    transform:scale(1.1);
+    background:#ff4da6;
+    color:white;
+}
+
+.game-box{
+    display:none;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:20px;
+    width:90%;
+    max-width:500px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+.question{
+    font-size:1.5rem;
+    margin-bottom:20px;
+}
+
+.answers button{
+    width:100%;
+    margin:10px 0;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:white;
+    color:#ff4da6;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.answers button:hover{
+    background:#ff4da6;
+    color:white;
+    transform:scale(1.05);
+}
+
+.final-message{
+    display:none;
+    animation:fadeIn 2s ease;
+}
+
+.final-message h2{
+    font-size:2.5rem;
+    margin-bottom:20px;
+}
+
+.final-message p{
+    font-size:1.3rem;
+    line-height:1.8;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    animation: float 6s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0);
+    }
+    100%{
+        transform:translateY(-10vh) scale(1.5);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+    <div id="startScreen">
+        <h1>🎂 Welcome Lishu 💖</h1>
+        <button class="start-btn" onclick="startGame()">Start Your Birthday Surprise ✨</button>
+    </div>
+
+    <div class="game-box" id="gameBox">
+        <div class="question" id="question">Question</div>
+
+        <div class="answers">
+            <button onclick="nextQuestion()">Yes 💕</button>
+            <button onclick="nextQuestion()">Absolutely 😍</button>
+        </div>
+    </div>
+
+    <div class="final-message" id="finalMessage">
+        <h2>💖 Happy Sweet Sixteen 💖</h2>
+
+        <p>
+            Happy Sweet Sixteen my loveeeee 💕<br><br>
+
+            From the day you came into my life, everything became more beautiful,
+            more peaceful, and more special. You are the prettiest smile,
+            the cutest soul, and the best thing that has ever happened to me 🥹💖<br><br>
+
+            I hope your 16th birthday becomes one of the most magical days ever.
+            You deserve unlimited happiness, love, success, cute moments,
+            and everything beautiful in this world 🌸✨<br><br>
+
+            No matter what happens, I’ll always stay beside you,
+            support you, annoy you, make you laugh,
+            and love you with all my heart foreverrrr 💞<br><br>
+
+            Thank you for existing, princess 👑<br><br>
+
+            HAPPY SWEET SIXTEEN MY LOVE 💖<br>
+            LOVE YOUHH ALWAYSSS AND FOREVERRR ♾️💕
+        </p>
+    </div>
+
+</div>
+
+<script>
+const questions = [
+    "Are you the cutest girl ever? 💖",
+    "Do you know how much I love you? 🥹",
+    "Are you ready for your sweet sixteen surprise? 🎂",
+    "Will you stay with me foreverrr? 💕",
+    "Do you know you make my life beautiful? ✨"
+];
+
+let current = 0;
+
+function startGame(){
+    document.getElementById("startScreen").style.display="none";
+    document.getElementById("gameBox").style.display="block";
+    showQuestion();
+}
+
+function showQuestion(){
+    document.getElementById("question").innerText = questions[current];
+}
+
+function nextQuestion(){
+    current++;
+
+    if(current < questions.length){
+        showQuestion();
+    }
+    else{
+        document.getElementById("gameBox").style.display="none";
+        document.getElementById("finalMessage").style.display="block";
+    }
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+    document.querySelector(".hearts").appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
